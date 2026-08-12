@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ medicine['name'] }} - Medicine Reminder{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>{{ medicine['name'] }}</h2>
+
+    <div class="detail-list">
+        <div class="detail-row">
+            <span class="detail-label">Dosage</span>
+            <span>{{ medicine['dosage'] }}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Date</span>
+            <span>{{ medicine['date'] }}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Time</span>
+            <span>{{ medicine['time'] }}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Notes</span>
+            <span>{{ medicine['notes'] or 'No notes added' }}</span>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a href="{{ url_for('edit_medicine', medicine_id=medicine['id']) }}" class="btn btn-primary">Edit</a>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

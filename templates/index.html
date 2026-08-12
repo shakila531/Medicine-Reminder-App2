@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Welcome - Medicine Reminder{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Never Miss a Dose Again</h1>
+    <p class="hero-subtitle">
+        Medicine Reminder helps you keep track of all your medications —
+        what to take, how much, and when — in one simple place.
+    </p>
+    <div class="hero-buttons">
+        <a href="{{ url_for('register') }}" class="btn btn-primary">Get Started</a>
+        <a href="{{ url_for('login') }}" class="btn btn-secondary">Login</a>
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature-card">
+        <h3>📋 Organize</h3>
+        <p>Add every medicine with its dosage, date, time, and notes.</p>
+    </div>
+    <div class="feature-card">
+        <h3>⏰ Get Reminded</h3>
+        <p>See a clear on-screen alert when it's time to take a medicine.</p>
+    </div>
+    <div class="feature-card">
+        <h3>✅ Stay on Track</h3>
+        <p>Overdue medicines are highlighted so nothing slips through.</p>
+    </div>
+</section>
+{% endblock %}

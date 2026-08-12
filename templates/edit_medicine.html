@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Edit Medicine - Medicine Reminder{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Edit Medicine</h2>
+    <form method="POST" action="{{ url_for('edit_medicine', medicine_id=medicine['id']) }}" class="app-form">
+        <div class="form-group">
+            <label for="name">Medicine Name</label>
+            <input type="text" id="name" name="name" value="{{ medicine['name'] }}" required autofocus>
+        </div>
+
+        <div class="form-group">
+            <label for="dosage">Dosage</label>
+            <input type="text" id="dosage" name="dosage" value="{{ medicine['dosage'] }}" required>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="date">Date</label>
+                <input type="date" id="date" name="date" value="{{ medicine['date'] }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="time">Time</label>
+                <input type="time" id="time" name="time" value="{{ medicine['time'] }}" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="notes">Notes (optional)</label>
+            <textarea id="notes" name="notes" rows="3">{{ medicine['notes'] or '' }}</textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Update Medicine</button>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
